@@ -1,0 +1,12 @@
+const mongoose =require("mongoose")
+
+let dbConnection= ()=>{
+    return mongoose.connect('mongodb+srv://backendprojectone:BackendProject12345@cluster0.ftrvtub.mongodb.net/backendprojectone?appName=Cluster0').then(()=>{
+        console.log("Database Connected")
+    }).catch((error)=>{
+        console.log('Database Connection Error',error)
+    })
+    
+}
+
+module.exports =  dbConnection
