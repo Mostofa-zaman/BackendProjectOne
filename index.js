@@ -12,6 +12,10 @@ console.log(process.env.MONGODB_USERNAME)
 
 app.use(express.json())
 
+app.get("/",(req,res)=>{
+    res.send("hello developers")
+})
+
 app.listen(5000,()=>{
     console.log("server is running")
 })
