@@ -3,6 +3,7 @@ require('dotenv').config()
 const express = require ("express")
 const mongoose = require("mongoose")
 const dbConnection = require('./config/dbConnection')
+const authRoutes = require("./routes/authRoutes")
 
 const app = express()
 
@@ -12,9 +13,7 @@ console.log(process.env.MONGODB_USERNAME)
 
 app.use(express.json())
 
-app.get("/",(req,res)=>{
-    res.send("hello developers")
-})
+app.use('/api/v1/auth',authRoutes)
 
 app.listen(5000,()=>{
     console.log("server is running")
