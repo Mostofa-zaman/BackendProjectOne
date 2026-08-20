@@ -6,10 +6,22 @@ const dbConnection = require("./config/dbConnection");
 const authRoutes = require("./routes/authRoutes");
 const swaggerUi = require("swagger-ui-express");
 const swaggerSpecs = require("./config/swagger");
+const { rateLimit ,MINUTE } = require( 'express-rate-limit')
 
 const app = express();
 
 dbConnection();
+
+const limiter = rateLimit({
+	windowMs: 15 * 60 * 1000,
+	limit: 100,
+	standardHeaders: 'draft-8', 
+	legacyHeaders: false, 
+	ipv6Subnet: 56,
+	
+})
+
+app.use(limiter)
 
 console.log(process.env.MONGODB_USERNAME);
 
