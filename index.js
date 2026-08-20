@@ -4,6 +4,9 @@ const express = require ("express")
 const mongoose = require("mongoose")
 const dbConnection = require('./config/dbConnection')
 const authRoutes = require("./routes/authRoutes")
+const swaggerUi = require("swagger-ui-express");
+const  swaggerSpecs  = require("./config/swagger");
+
 
 const app = express()
 
@@ -12,6 +15,8 @@ dbConnection()
 console.log(process.env.MONGODB_USERNAME)
 
 app.use(express.json())
+
+app.use('/tutututu',swaggerUi.serve,swaggerUi.setup(swaggerSpecs))
 
 app.use('/api/v1/auth',authRoutes)
 
