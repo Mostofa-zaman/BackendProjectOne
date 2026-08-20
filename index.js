@@ -28,7 +28,7 @@ console.log(process.env.MONGODB_USERNAME);
 app.use(express.json());
 
 app.use(
-    "/tutututu",
+    "/api/doc",
      swaggerUi.serve,
      swaggerUi.setup(swaggerSpecs)
     );
